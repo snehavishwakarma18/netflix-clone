@@ -42,10 +42,13 @@
       color: white;
     }
 
+    /* यहाँ list-style: none; ऐड किया गया है ताकि डॉट्स हट जाएं */
     .navlinks ul {
       display: flex;
       gap: 30px;
       align-items: center;
+      list-style: none; 
+      padding: 0;
     }
 
     .header {
@@ -96,7 +99,6 @@
       font-weight: 600;
       cursor: pointer;
       transition: 0.3s;
-      cursor: pointer;
     }
 
     .main-content {
@@ -119,7 +121,7 @@
     }
 
     .head3 {
-      font-size: 30;
+      font-size: 30px;
       margin-bottom: 20px;
     }
 
@@ -151,11 +153,13 @@
     .foot-para {
       font-size: 20px;
       margin-left: 30px;
+      color: #737373;
     }
 
-    .footer {
+    footer {
       background-color: #141414;
       color: white;
+      padding: 40px 0;
     }
 
     .footer-links {
@@ -168,7 +172,7 @@
     .footer-links a {
       display: block;
       margin-bottom: 12px;
-      color: #999;
+      color: #737373;
       font-size: 14px;
     }
 
@@ -213,110 +217,127 @@
       object-fit: cover;
     }
 
+    /* Fixed Mobile View CSS */
     @media(max-width:767px) {
+      .container {
+        min-height: auto; 
+      }
+
       nav {
-        padding: 14px 30px;
+        padding: 15px 20px;
+        flex-wrap: wrap; 
+        justify-content: space-between;
       }
 
       .logo {
-        font-size: 20px;
-        font-weight: 900;
-        letter-spacing: 0.1px;
-        margin-right: 20px;
-      }
-
-      .navlinks ul {
-        gap: 8px;
-        font-size: 9px;
-        margin-left: 15px;
-      }
-
-      .header {
-        padding: 20px;
-      }
-
-      .search {
-        font-size: 15px;
-        color: white;
-        cursor: pointer;
+        font-size: 26px;
+        order: 1; 
       }
 
       .right-section {
-        gap: 8px;
-        margin-left: 15px;
+        gap: 15px;
+        order: 2; 
+      }
+
+      .search {
+        font-size: 20px;
       }
 
       .signin-button {
-        padding: 2px 12px;
-        font-weight: 600;
+        padding: 6px 14px;
+        font-size: 14px;
+      }
+
+      .navlinks {
+        display: block; 
+        width: 100%;
+        order: 3; 
+        margin-top: 15px;
+        overflow-x: auto;
+      }
+      
+      .navlinks::-webkit-scrollbar {
+        display: none; 
+      }
+
+      /* डॉट्स हटाने और क्लीन करने के लिए */
+      .navlinks ul {
+        gap: 15px;
+        justify-content: center; 
+        list-style: none;
+        padding: 0;
+      }
+
+      .navlinks ul li a {
+        font-size: 13px;
+        white-space: nowrap;
+        color: #e5e5e5; 
       }
 
       .main-content {
-        position: absolute;
-        top: 44%;
-        left: 9%;
-        transform: translateY(-50%);
-        max-width: 700px;
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+        max-width: 100%;
+        padding: 40px 20px 30px 20px;
+        text-align: center;
+        margin: 0 auto;
       }
 
       .main-head {
-        font-size: 50px;
-        margin-bottom: 10px;
-        margin-top: 10px;
+        font-size: 34px;
+        margin-bottom: 15px;
+        margin-top: 0;
+        line-height: 1.2;
       }
 
       .main-para {
-        font-size: 20px;
-        margin-bottom: 20px;
+        font-size: 18px;
+        margin-bottom: 15px;
       }
 
       .head3 {
-        font-size: 30;
+        font-size: 16px;
         margin-bottom: 20px;
       }
 
       .email {
-        display: flex;
-        gap: 10px;
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
       }
 
       .email input {
-        padding: 10px;
-        font-size: 10px;
-        margin-bottom: 20px;
+        width: 100%;
+        max-width: 350px;
+        padding: 12px;
+        font-size: 16px;
+        margin-bottom: 0;
       }
 
       .email button {
-        padding: 5px 10px;
-        font-size: 20px;
-        margin-bottom: 25px;
+        padding: 12px 24px;
+        font-size: 18px;
+        margin-bottom: 0;
+        margin-top: 0;
+        width: 100%;
+        max-width: 350px;
       }
 
-      .footer {
-        padding: 35px;
-      }
-
-      .footer p {
-        font-size: 15px;
-      }
-
-      .footer-links {
-        gap: 80px;
-        margin-top: 25px;
-        margin-bottom: 30px;
-      }
-
-      .footer-links a {
-        font-size: 13px;
+      .movies {
+        padding: 20px;
       }
 
       .movies h2 {
-        margin-bottom: 10px;
-        margin-bottom: 50px;
-        font-size: 35px;
+        margin-bottom: 15px;
+        font-size: 22px;
       }
 
       .movie-row {
+        gap: 12px;
+        margin-bottom: 30px;
+        flex-wrap: nowrap;
         scroll-behavior: smooth;
       }
 
@@ -325,11 +346,36 @@
       }
 
       .movie-card {
-        flex: 0 0 32%;
-        min-width: 180px;
-        height: 170px;
+        flex: 0 0 auto;
+        min-width: 125px;
+        height: 180px;
       }
 
+      footer {
+        padding: 30px 25px; 
+      }
+
+      .foot-para {
+        font-size: 16px;
+        margin-left: 0;
+        margin-bottom: 20px;
+      }
+
+      .footer-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        margin: 0 0 25px 0;
+      }
+
+      .footer-links a {
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+
+      .Language {
+        margin-left: 0;
+      }
     }
   </style>
 </head>
@@ -434,7 +480,7 @@
     <div class="footer-links">
       <a href="#">FAQ</a>
       <a href="#">Investor Relations</a>
-      <a href="#">:Privacy</a>
+      <a href="#">Privacy</a>
     </div>
     <div class="footer-links">
       <a href="#">Help Center</a>
@@ -452,8 +498,6 @@
       <a href="#">Contact Us</a>
     </div>
     <button class="Language">🌐English</button>
-    </div>
-    </div>
   </footer>
 
 </body>
